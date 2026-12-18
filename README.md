@@ -59,6 +59,17 @@ python3 -m http.server 8000   # then open http://localhost:8000
   to hurt, that is the signal to move to a templated setup (e.g. Jekyll, which
   GitHub Pages builds natively) — not before. Zero premature complexity.
 
+### Checking the nav
+
+Run this from the repo root to confirm the sidebar is identical on every page:
+
+```bash
+for f in *.html; do sed -n '/<nav class="nav">/,/<\/nav>/p' "$f" | grep -o 'href="[^"]*"'; done | sort | uniq -c
+```
+
+Each of the five links should appear exactly 5 times. A count other than 5 means one
+page's sidebar has drifted from the others.
+
 ## Notes on content
 
 - Neutral, descriptive tone: a record and its findings, not a pitch.
